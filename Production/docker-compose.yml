@@ -1,0 +1,51 @@
+version: "3.8"
+services:
+  nginx:
+    image: nginx-custom-image:latest
+    container_name: nginx-proxy
+    volumes:
+    - ../nginx/nginx.conf:/etc/nginx/nginx.conf
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+    restart: always
+
+  frontend:
+    image: mern-frontend-image:latest
+    container_name: mern-frontend
+    expose:
+      - "3000"
+    environment:
+      - REACT_APP_BACKEND_URL=/api/
+    depends_on:
+      - backend
+    restart: always
+
+  backend:
+    image: mern-backend-image:latest
+    container_name: mern-backend
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    expose:
+      - "3005"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/MOE
+      - HOST=http://${DOMAIN_NAME}/api
+      - FRONTEND_URL=http://${DOMAIN_NAME}
+    depends_on:
+      - mongodb
+    restart: always
+
+  mongodb:
+    image: mongodb-custom-image:latest
+    container_name: mongodb-container
+    volumes:
+      - ../backend/db/data:/data/db
+    restart: always
+
+volumes:
+  mongodb_data:
+    driver: local
