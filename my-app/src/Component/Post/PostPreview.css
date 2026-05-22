@@ -1,0 +1,139 @@
+@import url("https://fonts.googleapis.com/css?family=Niramit");
+
+.prePost {
+  position: relative;
+  width: 70vw;
+  height: 25vh;
+  background-color: #ffea00;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 2.5%;
+  box-shadow: 4px 3px 5px rgb(233, 233, 233);
+}
+
+.delBtn {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  right: -10px;
+  top: -10px;
+  background-color: #a5a5a5;
+  color: white;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.delBtn:hover {
+  cursor: pointer;
+  background-color: #d60c0c;
+  transform: scale(1.1);
+}
+
+.prePhoto {
+  max-height: 70%;
+  width: 20%;
+  margin: 0 3vw 0 3vw;
+  object-fit: contain;
+}
+
+.preTitleSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 95%;
+}
+
+.preTitle {
+  color: #8f610c;
+  font-family: "Niramit";
+  letter-spacing: 0.05em;
+  margin-right: 5%;
+  margin-top: 2%;
+  padding-bottom: 1%;
+  line-height: 120%;
+}
+
+.preContext {
+  color: #83672a;
+  font-family: "Niramit";
+  letter-spacing: 0.02em;
+  padding-right: 10%;
+}
+
+.forWho {
+  background-color: white;
+  border-radius: 10px;
+  width: 30%;
+  height: 4vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forMore {
+  position: absolute;
+  top: 94%;
+  left: 41%;
+  width: 20%;
+  height: 20%;
+  background-color: white;
+  border: none;
+  border-radius: 20px;
+  font-family: "Niramit";
+  padding-top: 0%;
+  text-align: center;
+  padding-bottom: 1.5%;
+}
+
+.forMore:hover {
+  cursor: pointer;
+}
+
+/* loading style*/
+.loadingImg::before,
+.loadingTitle::before,
+.loadingContext::before {
+  position: absolute;
+  content: "";
+  height: 100%;
+  width: 100%;
+  background-image: linear-gradient(to right, #f2c700 0%, rgba(255, 255, 255, 0.552) 20%, #f2c700 40%, #f2c700 100%);
+  background-repeat: no-repeat;
+  background-size: 450px 400px;
+  animation: shimmer 2s linear infinite;
+}
+
+.loadingWho {
+  position: relative;
+  overflow: hidden;
+}
+
+.loadingWho::before {
+  position: absolute;
+  content: "";
+  height: 100%;
+  width: 100%;
+  background-image: linear-gradient(to right, #ffffff 0%, rgba(255, 221, 3, 0.668) 20%, #ffffff 40%, #ffffff 100%);
+  background-repeat: no-repeat;
+  background-size: 450px 400px;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -600px 0;
+  }
+  100% {
+    background-position: 600px 0;
+  }
+}

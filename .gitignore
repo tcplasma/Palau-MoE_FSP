@@ -1,0 +1,12 @@
+
+*.key
+backend/config.env
+backend/db/data/*
+*.npmrc
+node_modules/
+backend/node_modules/
+my-app/node_modules/
+*.save
+*.backup
+*.tar.gz
+🍎 *
